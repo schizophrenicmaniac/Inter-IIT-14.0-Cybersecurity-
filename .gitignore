@@ -3,6 +3,7 @@ litex-env
 
 # LiteX peripheral modules (installed via litex_setup.py)
 litedram
+litex-boards
 liteeth
 litei2c
 liteiclink
@@ -44,8 +45,14 @@ boot/main.o
 build
 boot.fbi
 boot.bin
+csr.json
 *.o
 *.d
+__pycache__/
+*.egg-info/
+
+# wolfSSL checkout for the host build
+/wolfssl/
 
 # Compiled binaries
 host/server
@@ -57,16 +64,17 @@ simulation_output.log
 server.log
 client.log
 
-# IDE settings
-.vscode/settings.json
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
 
-# Generated certificates (regenerate with generate_dilithium_certs.sh)
+# Generated certificates and private keys (regenerate with generate_dilithium_certs.sh)
 host/certs_dilithium
+boot/wolfssl/certs_dilithium_data.h
 
 # Misc host artifacts
 host/sys
 host/socket
 host/logging
 host/argparse
-
-# Temp
